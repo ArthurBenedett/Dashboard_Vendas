@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Badge } from '@/components/ui/badge'
-import { Reveal } from '@/components/Reveal'
+import { Reveal, Stagger, StaggerItem } from '@/components/Reveal'
 
 const medidas = [
   {
@@ -50,7 +50,7 @@ export function ComoFoi() {
   return (
     <section id="como-foi-feito" className="border-t border-border bg-muted/50">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <Reveal>
+        <Reveal tipo="desfoque">
           <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">Como foi feito</h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
             A base saiu de um script em Python: 5.280 vendas, 16 produtos, 200 clientes e 10 vendedores. No Power BI, o
@@ -60,13 +60,15 @@ export function ComoFoi() {
           <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
             São 13 medidas em DAX. Estas são as principais.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2">
+          <Stagger className="mt-6 flex flex-wrap gap-2" intervalo={0.07}>
             {['Python', 'Excel', 'Power BI', 'DAX', 'Modelo em estrela'].map((t) => (
-              <Badge key={t} variant="outline" className="h-7 px-3 text-sm font-normal">
-                {t}
-              </Badge>
+              <StaggerItem key={t} tipo="pop">
+                <Badge variant="outline" className="h-7 px-3 text-sm font-normal">
+                  {t}
+                </Badge>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </Reveal>
 
         <Reveal delay={0.1}>

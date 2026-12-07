@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { ChartLineUpIcon, GithubLogoIcon, MoonIcon, SunIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 
@@ -23,8 +24,17 @@ function useTema() {
 
 export function Nav() {
   const { escuro, alternar } = useTema()
+  const reduzir = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+  const suave = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 })
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
+      {/* Progresso de leitura da pagina */}
+      <motion.div
+        aria-hidden
+        style={{ scaleX: reduzir ? scrollYProgress : suave }}
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-brand"
+      />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
         <a href="#topo" className="flex items-center gap-2.5 font-semibold tracking-tight">
           <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
@@ -38,7 +48,7 @@ export function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-foreground"
             >
               {l.texto}
             </a>
