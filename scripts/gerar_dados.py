@@ -1,4 +1,4 @@
-"""Gera a base de dados ficticia de vendas (Vendas.xlsx) para o projeto Power BI.
+"""Gera a base de dados fictícia de vendas (Vendas.xlsx) para o projeto Power BI.
 Modelo estrela: fVendas (fato) + dProdutos, dClientes, dVendedores (dimensoes).
 A tabela calendario e criada no Power BI com DAX (ver medidas_dax.md)."""
 import random
@@ -14,9 +14,9 @@ random.seed(42)
 catalogo = {
     "Notebooks":   [("Notebook Pro 15", 4200, 0.22), ("Notebook Air 13", 3400, 0.24), ("Notebook Gamer X", 6800, 0.18)],
     "Smartphones": [("Smartphone Alpha", 2400, 0.25), ("Smartphone Beta", 1500, 0.28), ("Smartphone Max", 4300, 0.20)],
-    "Acessorios":  [("Mouse Sem Fio", 90, 0.45), ("Teclado Mecanico", 320, 0.38), ("Headset Pro", 410, 0.35), ("Webcam HD", 230, 0.40)],
+    "Acessórios":  [("Mouse Sem Fio", 90, 0.45), ("Teclado Mecânico", 320, 0.38), ("Headset Pro", 410, 0.35), ("Webcam HD", 230, 0.40)],
     "Monitores":   [("Monitor 24 pol", 880, 0.26), ("Monitor 27 pol 4K", 2100, 0.23), ("Monitor Curvo 32", 2900, 0.21)],
-    "Audio":       [("Caixa Bluetooth", 280, 0.42), ("Fone ANC", 790, 0.33), ("Soundbar", 1100, 0.30)],
+    "Áudio":       [("Caixa Bluetooth", 280, 0.42), ("Fone ANC", 790, 0.33), ("Soundbar", 1100, 0.30)],
 }
 produtos = []
 pid = 1
@@ -29,8 +29,8 @@ for cat, itens in catalogo.items():
 # ---------- Vendedores / regioes ----------
 regioes = {"Sudeste": ["SP", "RJ", "MG"], "Sul": ["PR", "RS", "SC"], "Nordeste": ["BA", "PE", "CE"],
            "Centro-Oeste": ["DF", "GO"], "Norte": ["AM", "PA"]}
-nomes_vend = ["Ana Souza", "Bruno Lima", "Carla Mendes", "Diego Rocha", "Elisa Prado", "Fabio Nunes",
-              "Gabriela Costa", "Henrique Alves", "Isabela Torres", "Joao Pereira"]
+nomes_vend = ["Ana Souza", "Bruno Lima", "Carla Mendes", "Diego Rocha", "Elisa Prado", "Fábio Nunes",
+              "Gabriela Costa", "Henrique Alves", "Isabela Torres", "João Pereira"]
 vendedores = []
 reg_list = list(regioes.keys())
 for i, n in enumerate(nomes_vend, start=1):
@@ -39,21 +39,21 @@ for i, n in enumerate(nomes_vend, start=1):
     vendedores.append((i, n, reg, meta))
 
 # ---------- Clientes ----------
-nomes = ["Mariana", "Lucas", "Fernanda", "Rafael", "Patricia", "Thiago", "Camila", "Rodrigo", "Juliana", "Marcos",
-         "Aline", "Gustavo", "Beatriz", "Felipe", "Larissa", "Andre", "Renata", "Vinicius", "Priscila", "Leandro"]
+nomes = ["Mariana", "Lucas", "Fernanda", "Rafael", "Patrícia", "Thiago", "Camila", "Rodrigo", "Juliana", "Marcos",
+         "Aline", "Gustavo", "Beatriz", "Felipe", "Larissa", "André", "Renata", "Vinícius", "Priscila", "Leandro"]
 sobrenomes = ["Silva", "Santos", "Oliveira", "Pereira", "Ferreira", "Almeida", "Ribeiro", "Carvalho", "Gomes", "Martins"]
 clientes = []
 for i in range(1, 201):
     reg = random.choices(reg_list, weights=[40, 22, 20, 10, 8])[0]
     estado = random.choice(regioes[reg])
-    tipo = random.choices(["Pessoa Fisica", "Empresa"], weights=[65, 35])[0]
-    nome = f"{random.choice(nomes)} {random.choice(sobrenomes)}" if tipo == "Pessoa Fisica" else f"{random.choice(sobrenomes)} {random.choice(['Tech','Comercio','Servicos','Solucoes'])} Ltda"
+    tipo = random.choices(["Pessoa Física", "Empresa"], weights=[65, 35])[0]
+    nome = f"{random.choice(nomes)} {random.choice(sobrenomes)}" if tipo == "Pessoa Física" else f"{random.choice(sobrenomes)} {random.choice(['Tech','Comércio','Serviços','Soluções'])} Ltda"
     clientes.append((i, nome, tipo, estado, reg))
 
 # ---------- Vendas ----------
 inicio, fim = date(2024, 1, 1), date(2025, 12, 31)
 dias = (fim - inicio).days
-canais = ["Loja Online", "Loja Fisica", "Marketplace", "Televendas"]
+canais = ["Loja Online", "Loja Física", "Marketplace", "Televendas"]
 sazonal = {1: .8, 2: .75, 3: .85, 4: .9, 5: 1.05, 6: .95, 7: .9, 8: .95, 9: 1.0, 10: 1.1, 11: 1.6, 12: 1.5}
 vendas = []
 vid = 1
