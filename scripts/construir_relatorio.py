@@ -53,9 +53,16 @@ def ref(c):
     return {k: {"Expression": {"SourceRef": {"Entity": e}}, "Property": p}}
 
 
+# Colunas do modelo sem acento no nome; o relatorio mostra o nome correto.
+NOMES_EXIBIDOS = {("dCalendario", "Mes"): "Mês", ("dClientes", "Regiao"): "Região",
+                  ("dVendedores", "Regiao"): "Região"}
+
+
 def proj(c, active=False):
     k, e, p = c
     d = {"field": ref(c), "queryRef": f"{e}.{p}", "nativeQueryRef": p}
+    if (e, p) in NOMES_EXIBIDOS:
+        d["displayName"] = NOMES_EXIBIDOS[(e, p)]
     if active:
         d["active"] = True
     return d
