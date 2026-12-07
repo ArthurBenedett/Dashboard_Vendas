@@ -30,14 +30,14 @@ export function Recomendacoes() {
     <section className="border-t border-border">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[4fr_8fr] lg:gap-16">
         <Reveal>
-          <h2 className="text-3xl font-semibold tracking-tight md:text-5xl lg:sticky lg:top-28">O que eu faria</h2>
+          <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">O que eu faria</h2>
         </Reveal>
 
         <ul className="divide-y divide-border">
           {itens.map(({ icone: Icone, titulo, texto }, i) => (
-            <li key={titulo}>
+            <li key={titulo} className="py-6 first:pt-0 last:pb-0">
               <Reveal delay={i * 0.05}>
-                <div className="flex gap-5 py-6 first:pt-0 md:gap-6">
+                <div className="flex gap-5 md:gap-6">
                   <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-brand/12 text-brand-ink">
                     <Icone size={22} weight="duotone" />
                   </span>
