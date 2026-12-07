@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard de vendas em Power BI</title>
+  <meta name="description" content="Projeto de portfólio em Power BI com dados simulados de uma loja de eletrônicos: a receita cresceu 25% em 2025, mas a margem ficou parada.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Dashboard de vendas em Power BI</h1>
+  <p class="sub">Projeto de portfólio com dados simulados de uma loja de eletrônicos online, de janeiro de 2024 a dezembro de 2025.</p>
+  <p><a href="downloads/Dashboard_Vendas.pdf" download>PDF do dashboard</a> · <a href="downloads/Dashboard_Vendas.pbix" download>arquivo .pbix</a></p>
+</header>
+
+<main>
+
+  <h2>O que eu quis responder</h2>
+  <p>Em 2025 a receita da loja subiu 25,3%, de R$ 4,89 milhões para R$ 6,13 milhões. Parece uma boa notícia, mas receita não é lucro. Montei o dashboard para ver se o lucro acompanhou.</p>
+
+  <h2>O que encontrei</h2>
+  <ul>
+    <li><strong>A margem ficou parada.</strong> Foi de 21,6% para 21,8%. A loja vendeu mais, mas ganhou o mesmo por real vendido.</li>
+    <li><strong>Desconto pesa muito.</strong> Sem desconto, a margem é de 24,8%. Com 15%, cai para 11,3%. Quase metade dos pedidos (45%) sai com algum desconto.</li>
+    <li><strong>Notebooks vendem muito e rendem pouco.</strong> São 30% da receita e 24% do lucro, com margem de 17,6%. Acessórios e áudio juntos são 19% da receita e 28,5% do lucro.</li>
+    <li><strong>As metas estavam baixas.</strong> A meta anual somada é de R$ 4,70 milhões, menos do que a loja já tinha vendido em 2024. Por isso todos os vendedores passaram de 100%.</li>
+    <li><strong>Novembro e dezembro</strong> respondem por 26% da receita do ano.</li>
+  </ul>
+
+  <h2>O dashboard</h2>
+  <p>Clique numa imagem para ver em tamanho real.</p>
+
+  <figure>
+    <a href="assets/pagina-1.png" target="_blank" rel="noopener">
+      <img src="assets/pagina-1.png" width="1874" height="1054" loading="lazy"
+           alt="Página Visão Geral: indicadores de receita, crescimento, margem e ticket médio, receita por mês, receita por região, receita contra margem por categoria e margem por nível de desconto.">
+    </a>
+    <figcaption><strong>Visão geral.</strong> O gráfico de baixo, à direita, mostra a margem caindo conforme o desconto aumenta.</figcaption>
+  </figure>
+
+  <figure>
+    <a href="assets/pagina-2.png" target="_blank" rel="noopener">
+      <img src="assets/pagina-2.png" width="1874" height="1054" loading="lazy"
+           alt="Página Vendedores e Metas: receita, meta e atingimento, barras com receita e meta de cada vendedor e tabela de ranking de 1 a 10.">
+    </a>
+    <figcaption><strong>Vendedores e metas.</strong> Receita contra meta por vendedor, com o ranking ao lado.</figcaption>
+  </figure>
+
+  <figure>
+    <a href="assets/pagina-3.png" target="_blank" rel="noopener">
+      <img src="assets/pagina-3.png" width="1874" height="1054" loading="lazy"
+           alt="Página Análise de Lucro: dispersão de receita contra margem por produto, margem por categoria, tabela de detalhe e lucro por produto.">
+    </a>
+    <figcaption><strong>Análise de lucro.</strong> Quanto mais um produto vende, menor tende a ser a margem. Notebooks aparecem em laranja.</figcaption>
+  </figure>
+
+  <h2>O que eu faria</h2>
+  <ol>
+    <li>Limitar desconto acima de 10% em notebooks e monitores.</li>
+    <li>Vender acessórios e áudio junto com notebooks e smartphones, que têm margem maior.</li>
+    <li>Preparar estoque e campanha para novembro e dezembro.</li>
+    <li>Refazer as metas a partir do que foi vendido no ano anterior.</li>
+  </ol>
+
+  <h2>O que os dados não mostram</h2>
+  <p>Os dados são simulados, então as conclusões valem para este conjunto e não para o mercado.</p>
+  <p>Um cuidado com o desconto: a margem cai porque o custo do produto não muda e só o preço de venda diminui. O que esses dados não dizem é se o desconto traz vendas suficientes para compensar. Com dados reais, esse seria o primeiro teste que eu faria.</p>
+
+  <h2>Como foi feito</h2>
+  <p>A base saiu de um script em Python: 5.280 vendas, 16 produtos, 200 clientes e 10 vendedores. No Power BI, o modelo é em estrela, com uma tabela de vendas, três de cadastro (produtos, clientes e vendedores) e um calendário. São 13 medidas em DAX. As principais:</p>
+
+<pre>Receita =
+SUMX(
+    fVendas,
+    fVendas[Quantidade] * fVendas[PrecoUnitario] * (1 - fVendas[Desconto])
+)
+
+Lucro = [Receita] - [Custo Total]
+
+Margem % = DIVIDE([Lucro], [Receita])
+
+Receita Ano Anterior =
+CALCULATE([Receita], SAMEPERIODLASTYEAR(dCalendario[Data]))</pre>
+
+  <p>A receita usa SUMX porque o desconto muda de uma venda para outra, então o cálculo é feito linha a linha antes de somar.</p>
+
+</main>
+
+<footer>
+  <p>Dados simulados. Nenhum número aqui representa uma empresa real.</p>
+</footer>
+
+</body>
+</html>
